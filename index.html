@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>With Love, Kunal Kolhe🎨🌈</title>
+
+  <!-- Google Font (makes text look beautiful) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ===== BODY — dark background ===== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f0f1a;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ============================================
+       BACKGROUND COLOR BLOBS (blurred circles)
+       ============================================ */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .blob.b1 { width:400px; height:400px; background:#ff006e; top:-100px; left:-100px; animation:m1 8s ease-in-out infinite }
+    .blob.b2 { width:350px; height:350px; background:#ffbe0b; bottom:-80px; right:-80px; animation:m2 10s ease-in-out infinite }
+    .blob.b3 { width:300px; height:300px; background:#3a86ff; top:40%; left:-50px; animation:m3 7s ease-in-out infinite }
+    .blob.b4 { width:250px; height:250px; background:#8338ec; top:-50px; right:20%; animation:m1 9s ease-in-out infinite reverse }
+    .blob.b5 { width:300px; height:300px; background:#06d6a0; bottom:-50px; left:40%; animation:m2 8s ease-in-out infinite reverse }
+    .blob.b6 { width:200px; height:200px; background:#fb5607; top:60%; right:-30px; animation:m3 6s ease-in-out infinite }
+
+    @keyframes m1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+    @keyframes m2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-50px,-30px)} }
+    @keyframes m3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,-50px)} }
+
+    /* ============================================
+       FALLING COLOR PARTICLES (small circles)
+       ============================================ */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-10vh) rotate(0deg);   opacity:1 }
+      100% { transform: translateY(110vh) rotate(720deg);  opacity:0 }
+    }
+
+    /* ============================================
+       GLASS CARD (main content box)
+       ============================================ */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      max-width: 550px;
+      width: 90%;
+      animation: fadeUp 1s ease-out;
+    }
+
+    /* Rainbow glowing border around card */
+    .card::before {
+      content: '';
+      position: absolute;
+      top:-2px; left:-2px; right:-2px; bottom:-2px;
+      border-radius: 25px;
+      background: linear-gradient(45deg,#ff006e,#ffbe0b,#3a86ff,#06d6a0,#8338ec,#fb5607);
+      background-size: 400% 400%;
+      z-index: -1;
+      opacity: 0.5;
+      animation: borderGlow 6s linear infinite;
+    }
+
+    @keyframes fadeUp {
+      0%   { opacity:0; transform:translateY(40px) }
+      100% { opacity:1; transform:translateY(0) }
+    }
+
+    @keyframes borderGlow {
+      0%   { background-position:0% 50% }
+      50%  { background-position:100% 50% }
+      100% { background-position:0% 50% }
+    }
+
+    /* ===== BOUNCING EMOJIS ===== */
+    .emojis { font-size:2.5rem; margin-bottom:10px }
+    .emojis span {
+      display: inline-block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .emojis span:nth-child(2){ animation-delay:0.3s }
+    .emojis span:nth-child(3){ animation-delay:0.6s }
+
+    @keyframes bounce {
+      0%,100%{ transform:translateY(0) }
+      50%{ transform:translateY(-12px) }
+    }
+
+    /* ===== RAINBOW TITLE ===== */
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(90deg,#ff006e,#ffbe0b,#06d6a0,#3a86ff,#8338ec,#ff006e);
+      background-size: 400% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rainbow 5s linear infinite;
+    }
+
+    @keyframes rainbow {
+      0%  { background-position:0% 50% }
+      100%{ background-position:400% 50% }
+    }
+
+    /* ===== SUBTITLE ===== */
+    .subtitle {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      font-weight: 300;
+      margin: 12px 0 20px;
+    }
+
+    /* ===== PULSING COLOR DOTS ===== */
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .dot {
+      width:14px; height:14px;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .dot:nth-child(1){ background:#ff006e; animation-delay:0s }
+    .dot:nth-child(2){ background:#ffbe0b; animation-delay:.15s }
+    .dot:nth-child(3){ background:#3a86ff; animation-delay:.3s }
+    .dot:nth-child(4){ background:#06d6a0; animation-delay:.45s }
+    .dot:nth-child(5){ background:#8338ec; animation-delay:.6s }
+    .dot:nth-child(6){ background:#fb5607; animation-delay:.75s }
+    .dot:nth-child(7){ background:#ff006e; animation-delay:.9s }
+
+    @keyframes pulse {
+      0%,100%{ transform:scale(1);   opacity:1 }
+      50%    { transform:scale(1.6); opacity:0.6 }
+    }
+
+    /* ===== MESSAGE ===== */
+    .message {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto 25px;
+    }
+
+    /* ===== YOUR NAME ===== */
+    .from {
+      font-size: 1.4rem;
+      font-weight: 600;
+      background: linear-gradient(135deg,#ffbe0b,#ff006e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .heart {
+      display: inline-block;
+      -webkit-text-fill-color: #ff006e;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100%{ transform:scale(1) }
+      50%    { transform:scale(1.25) }
+    }
+
+    /* ===== MOBILE FRIENDLY ===== */
+    @media(max-width:480px){
+      .title    { font-size:3rem }
+      .card     { padding:35px 25px }
+      .subtitle { font-size:0.95rem }
+      .emojis   { font-size:2rem }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= BACKGROUND BLOBS ======= -->
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="blob b5"></div>
+  <div class="blob b6"></div>
+
+  <!-- ======= FALLING COLOR PARTICLES ======= -->
+  <div class="particle" style="left:3%;  width:8px;  height:8px;  background:#ff006e; animation-duration:4s;   animation-delay:0s"></div>
+  <div class="particle" style="left:10%; width:6px;  height:6px;  background:#ffbe0b; animation-duration:5s;   animation-delay:.5s"></div>
+  <div class="particle" style="left:20%; width:10px; height:10px; background:#3a86ff; animation-duration:6s;   animation-delay:1s"></div>
+  <div class="particle" style="left:30%; width:7px;  height:7px;  background:#06d6a0; animation-duration:4.5s; animation-delay:.3s"></div>
+  <div class="particle" style="left:40%; width:9px;  height:9px;  background:#8338ec; animation-duration:5.5s; animation-delay:1.5s"></div>
+  <div class="particle" style="left:50%; width:6px;  height:6px;  background:#fb5607; animation-duration:4s;   animation-delay:2s"></div>
+  <div class="particle" style="left:60%; width:11px; height:11px; background:#ff006e; animation-duration:6.5s; animation-delay:.8s"></div>
+  <div class="particle" style="left:70%; width:8px;  height:8px;  background:#ffbe0b; animation-duration:5s;   animation-delay:1.2s"></div>
+  <div class="particle" style="left:80%; width:7px;  height:7px;  background:#3a86ff; animation-duration:4.2s; animation-delay:.6s"></div>
+  <div class="particle" style="left:90%; width:9px;  height:9px;  background:#06d6a0; animation-duration:5.8s; animation-delay:1.8s"></div>
+  <div class="particle" style="left:15%; width:5px;  height:5px;  background:#8338ec; animation-duration:3.5s; animation-delay:2.5s"></div>
+  <div class="particle" style="left:25%; width:8px;  height:8px;  background:#fb5607; animation-duration:6s;   animation-delay:.2s"></div>
+  <div class="particle" style="left:35%; width:6px;  height:6px;  background:#ff006e; animation-duration:4.8s; animation-delay:1.7s"></div>
+  <div class="particle" style="left:45%; width:10px; height:10px; background:#ffbe0b; animation-duration:5.3s; animation-delay:.9s"></div>
+  <div class="particle" style="left:55%; width:7px;  height:7px;  background:#3a86ff; animation-duration:4.1s; animation-delay:2.2s"></div>
+  <div class="particle" style="left:65%; width:9px;  height:9px;  background:#06d6a0; animation-duration:5.7s; animation-delay:.4s"></div>
+  <div class="particle" style="left:75%; width:6px;  height:6px;  background:#8338ec; animation-duration:3.8s; animation-delay:1.4s"></div>
+  <div class="particle" style="left:85%; width:8px;  height:8px;  background:#fb5607; animation-duration:6.2s; animation-delay:.7s"></div>
+  <div class="particle" style="left:95%; width:5px;  height:5px;  background:#ff006e; animation-duration:4.5s; animation-delay:2.8s"></div>
+  <div class="particle" style="left:8%;  width:11px; height:11px; background:#ffbe0b; animation-duration:5.1s; animation-delay:1.1s"></div>
+
+  <!-- ======= MAIN CARD ======= -->
+  <div class="card">
+
+    <div class="emojis">
+      <span>🎨</span>
+      <span>🌈</span>
+      <span>🎉</span>
+    </div>
+
+    <h1 class="title">Happy Holi!</h1>
+
+    <p class="subtitle">✨ Festival of Colors 2025 ✨</p>
+
+    <div class="dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <p class="message">
+  
+      May this Holi fill your life with vibrant colors
+      of happiness, love, and laughter! Wishing you and
+      your family a wonderful and colorful celebration! 🌸💛💜
+   (This is my first website, please ignore small mistakes)
+    </p>
+
+    <!-- 👇👇👇 CHANGE YOUR NAME BELOW 👇👇👇 -->
+    <p class="from">
+      — FROM KUNAL KOLHE<span class="heart">❤️</span>
+    </p>
+
+  </div>
+
+</body>
+</html>
